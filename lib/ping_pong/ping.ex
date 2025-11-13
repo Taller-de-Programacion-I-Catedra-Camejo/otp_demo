@@ -3,7 +3,6 @@ defmodule PingPong.Ping do
 
   @timeout 4000
 
-  @spec start_link(any()) :: :ignore | {:error, any()} | {:ok, pid()}
   def start_link(_), do: GenServer.start_link(__MODULE__, %{}, name: __MODULE__)
 
   def init(state) do

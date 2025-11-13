@@ -1,11 +1,10 @@
 defmodule PingPong.Pong do
   use GenServer
 
-  @spec start_link(any()) :: :ignore | {:error, any()} | {:ok, pid()}
   def start_link(_), do: GenServer.start_link(__MODULE__, %{}, name: __MODULE__)
 
   def init(state) do
-    IO.puts("Iniciando pong... #{inspect(self())}")
+    IO.puts("[pong] Iniciando pong... #{inspect(self())}")
     {:ok, state}
   end
 
